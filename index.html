@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>O Uso do Turíbulo na Liturgia — Guia Interativo</title>
+  <style>
+    :root {
+      --gold: #C9A227;
+      --gold-light: #E8C97E;
+      --gold-dark: #94720F;
+      --crimson: #8B1E24;
+      --crimson-dark: #631217;
+      --cream: #FAF6EE;
+      --parchment: #F1E7D2;
+      --charcoal: #241F1C;
+      --ink: #362E29;
+      --white: #FFFFFF;
+      --green: #1E7A46;
+      --green-bg: #E7F6ED;
+      --red-soft: #FDF0F0;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--charcoal);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: rgba(36, 31, 28, 0.96);
+      border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-weight: bold;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      font-size: 16px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: rgba(250, 246, 238, 0.65);
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .brand-title { font-size: 18px; }
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .counter-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:active { transform: scale(0.95); }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-light));
+      transition: width 0.3s ease;
+    }
+
+    /* MAIN STAGE */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      min-height: 70vh;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius);
+      border: 2px solid rgba(201, 162, 39, 0.45);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeUp 0.35s ease;
+    }
+    @media (min-width: 768px) {
+      .slide { padding: 36px 40px; }
+    }
+    .slide.active {
+      display: flex;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    @media (min-width: 768px) {
+      .slide-title { font-size: 34px; }
+    }
+    .slide-lead {
+      font-size: 15px;
+      color: #544A44;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* COVER SLIDE */
+    .slide-cover {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(201, 162, 39, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(201, 162, 39, 0.22) 0%, transparent 45%),
+        var(--crimson);
+      color: var(--cream);
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      border-color: var(--gold);
+      position: relative;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(201, 162, 39, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .cover-emblem {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: rgba(36, 31, 28, 0.35);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      line-height: 1.15;
+      color: var(--gold-light);
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    @media (min-width: 768px) {
+      .cover-title { font-size: 52px; }
+    }
+    .cover-sub {
+      font-size: 17px;
+      max-width: 600px;
+      line-height: 1.5;
+      color: rgba(250, 246, 238, 0.92);
+      margin: 0 auto 24px;
+    }
+    .cover-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(250, 246, 238, 0.65);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--charcoal);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-crimson {
+      background: var(--crimson);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(139, 30, 36, 0.25);
+    }
+    .btn-crimson:hover { background: var(--crimson-dark); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson);
+    }
+    .btn-outline.active-mode {
+      background: var(--crimson);
+      color: var(--white);
+    }
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(36, 31, 28, 0.06);
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #463D37;
+    }
+    .banner-crimson {
+      margin-top: 18px;
+      background: var(--crimson);
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .banner-crimson .quote {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .banner-note {
+      margin-top: 16px;
+      background: var(--parchment);
+      border-left: 5px solid var(--crimson);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* INTERACTIVE DIAGRAM (SLIDE 3) */
+    .diagram-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .diagram-layout { grid-template-columns: 1.25fr 1fr; }
+    }
+    .svg-box {
+      background: var(--white);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .part-hotspot {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .part-hotspot:hover { opacity: 0.86; }
+    .part-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .part-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: var(--white);
+      color: var(--charcoal);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .part-pill.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--gold-light);
+    }
+
+    /* SWING ANIMATION (SLIDE 4) */
+    .swing-stage {
+      background: var(--white);
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+    #swing-group {
+      transform-origin: 150px 26px;
+      transform: rotate(0deg);
+    }
+    .swing-stopped {
+      transform: rotate(0deg);
+      transition: transform 0.5s ease-out;
+    }
+    .swing-slow {
+      animation: pendSlow 2.6s ease-in-out infinite;
+    }
+    .swing-fast {
+      animation: pendFast 1.35s ease-in-out infinite;
+    }
+    @keyframes pendSlow {
+      0%   { transform: rotate(-16deg); }
+      50%  { transform: rotate(16deg); }
+      100% { transform: rotate(-16deg); }
+    }
+    @keyframes pendFast {
+      0%   { transform: rotate(-34deg); }
+      50%  { transform: rotate(34deg); }
+      100% { transform: rotate(-34deg); }
+    }
+    .smoke-puff { opacity: 0; }
+    .smoke-slow .s1 { animation: smokeRise 2.8s infinite ease-out; }
+    .smoke-slow .s2 { animation: smokeRise 2.8s 0.9s infinite ease-out; }
+    .smoke-slow .s3 { animation: smokeRise 2.8s 1.8s infinite ease-out; }
+    .smoke-fast .s1 { animation: smokeRise 1.6s infinite ease-out; }
+    .smoke-fast .s2 { animation: smokeRise 1.6s 0.5s infinite ease-out; }
+    .smoke-fast .s3 { animation: smokeRise 1.6s 1.0s infinite ease-out; }
+    @keyframes smokeRise {
+      0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+      25%  { opacity: 0.65; }
+      100% { opacity: 0; transform: translate(12px, -85px) scale(2); }
+    }
+
+    /* MOMENTOS REVEAL (SLIDE 5) */
+    .moment-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .moment-grid { grid-template-columns: repeat(2, 1fr); }
+      .moment-span-2 { grid-column: span 2; }
+    }
+    .moment-card {
+      background: var(--white);
+      border: 2px dashed rgba(201, 162, 39, 0.85);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .moment-card:active { transform: scale(0.99); }
+    .moment-card.revealed {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--white);
+    }
+    .moment-card.revealed-highlight {
+      border-style: solid;
+      border-color: var(--gold);
+      background: var(--crimson);
+      color: var(--cream);
+    }
+    .moment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .moment-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--crimson);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .moment-card.revealed-highlight .moment-num {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .moment-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--parchment);
+      color: var(--charcoal);
+    }
+    .moment-card.revealed .moment-tag {
+      background: var(--green);
+      color: var(--white);
+    }
+    .moment-card.revealed-highlight .moment-tag {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .moment-q {
+      font-size: 14px;
+      font-style: italic;
+      color: #544A44;
+    }
+    .moment-card.revealed-highlight .moment-q {
+      color: rgba(250, 246, 238, 0.85);
+    }
+    .moment-a {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(201, 162, 39, 0.35);
+    }
+    .moment-card.revealed .moment-a,
+    .moment-card.revealed-highlight .moment-a {
+      display: block;
+    }
+    .moment-a h4 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .moment-card.revealed-highlight .moment-a h4 {
+      color: var(--gold-light);
+    }
+    .moment-a p {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* BIG RULE CARDS (SLIDE 7) */
+    .rule-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-left: 8px solid var(--crimson);
+      box-shadow: 0 8px 22px rgba(36, 31, 28, 0.08);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .rule-card.gold-accent { border-left-color: var(--gold); }
+    .rule-badge {
+      min-width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      background: rgba(139, 30, 36, 0.12);
+      color: var(--crimson);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      flex-shrink: 0;
+    }
+    .rule-card.gold-accent .rule-badge {
+      background: rgba(201, 162, 39, 0.2);
+      color: var(--gold-dark);
+    }
+    .rule-badge strong { font-size: 28px; line-height: 1; }
+    .rule-badge span { font-size: 10px; font-family: var(--font-sans); font-weight: 800; text-transform: uppercase; margin-top: 4px; }
+
+    /* CHECKLIST (SLIDE 9) */
+    .check-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--parchment);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(201, 162, 39, 0.35);
+    }
+    .check-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 0.3s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      background: var(--white);
+      border: 1.5px solid rgba(201, 162, 39, 0.35);
+      border-radius: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .check-item input {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.done {
+      background: var(--green-bg);
+      border-color: var(--green);
+    }
+
+    /* QUIZ (SLIDE 10) */
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(201, 162, 39, 0.45);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { background: var(--parchment); }
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #14532D;
+    }
+    .quiz-opt.wrong {
+      background: var(--red-soft);
+      border-color: var(--crimson);
+      color: var(--crimson-dark);
+    }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--green-bg); color: #14532D; border: 1px solid var(--green); }
+    .quiz-feedback.err { background: var(--red-soft); color: var(--crimson-dark); border: 1px solid var(--crimson); }
+
+    /* MODAL INDEX */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      padding: 20px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(201, 162, 39, 0.4);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu-item.current {
+      background: var(--crimson);
+      color: var(--gold-light);
+      border-color: var(--crimson);
+    }
+
+    /* FOOTER NAV */
+    .bottombar {
+      background: rgba(36, 31, 28, 0.96);
+      border-top: 1px solid rgba(201, 162, 39, 0.35);
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+    }
+    .bottombar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dots {
+      display: none;
+      align-items: center;
+      gap: 7px;
+    }
+    @media (min-width: 640px) { .dots { display: flex; } }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(250, 246, 238, 0.25);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dot.active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+    }
+
+    .slide-footer-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✝</div>
+        <div style="min-width:0;">
+          <div class="brand-title">O Uso do Turíbulo na Liturgia</div>
+          <div class="brand-sub">Guia Interativo para Coroinhas, Turiferários e Naveteiros</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="slide-counter" class="counter-pill">1 / 10</span>
+        <button id="open-menu-btn" class="btn-icon" aria-label="Abrir índice de slides" title="Índice">☰</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- INDEX MODAL -->
+  <div id="menu-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Índice da Apresentação">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,162,39,0.35);padding-bottom:10px;">
+        <h3 style="font-family:var(--font-serif);color:var(--crimson);font-size:19px;">Índice da Apresentação</h3>
+        <button id="close-menu-btn" class="btn-icon" style="background:var(--parchment);color:var(--charcoal);border-color:var(--gold);" aria-label="Fechar índice">✕</button>
+      </div>
+      <div id="menu-list" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- MAIN STAGE -->
+  <main id="stage" class="stage">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide slide-cover active" data-title="1. Capa">
+      <div>
+        <div class="cover-badge">Formação Litúrgica para Coroinhas</div>
+        <div class="cover-emblem">
+          <svg viewBox="0 0 120 120" width="84" height="84" fill="none" aria-hidden="true">
+            <circle cx="60" cy="18" r="7" stroke="#E8C97E" stroke-width="3"/>
+            <line x1="60" y1="25" x2="36" y2="62" stroke="#E8C97E" stroke-width="2.5"/>
+            <line x1="60" y1="25" x2="84" y2="62" stroke="#E8C97E" stroke-width="2.5"/>
+            <line x1="60" y1="25" x2="60" y2="56" stroke="#E8C97E" stroke-width="2" stroke-dasharray="3 3"/>
+            <path d="M36 62 L84 62 C80 48 68 42 60 42 C52 42 40 48 36 62Z" fill="#C9A227" stroke="#E8C97E" stroke-width="2"/>
+            <path d="M34 68 L86 68 C86 86 74 96 60 96 C46 96 34 86 34 68Z" fill="#94720F" stroke="#E8C97E" stroke-width="2"/>
+            <rect x="46" y="96" width="28" height="8" rx="3" fill="#C9A227" stroke="#E8C97E" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h1 class="cover-title">O Uso do Turíbulo na Liturgia</h1>
+        <p class="cover-sub">
+          Guia prático e interativo para <strong>coroinhas, turiferários e naveteiros</strong> servirem no altar com reverência, alegria e segurança.
+        </p>
+        <button class="btn btn-gold" onclick="goToSlide(1)">Começar Apresentação →</button>
+        <div class="cover-hint">No iPad: deslize para os lados ou use os botões abaixo. No computador: setas ← / →.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: SIGNIFICADO -->
+    <section class="slide" data-title="2. Significado e Simbolismo">
+      <div>
+        <div class="eyebrow">Introdução</div>
+        <h2 class="slide-title">O que é o Turíbulo e seu Significado?</h2>
+        <p class="slide-lead">Entenda a missão da dupla formada pelo turiferário e pelo naveteiro na Santa Missa.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>O Turíbulo e o Turiferário</h3>
+            <p>
+              O <strong>turíbulo</strong> é o vaso sagrado de metal com correntes onde colocamos brasas acesas e incenso.
+              O coroinha que o conduz e balança é o <strong>turiferário</strong>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>A Naveta e o Naveteiro</h3>
+            <p>
+              A <strong>naveta</strong> tem formato de pequeno barquinho e guarda os grãos de incenso com uma colherinha.
+              O coroinha que acompanha o turiferário carregando-a é o <strong>naveteiro</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-crimson">
+        <div class="quote">“Suba a minha oração como incenso diante de Vossa face.”</div>
+        <div style="font-size:14px;color:rgba(250,246,238,0.9);">
+          — <strong>Salmo 141 (140), 2</strong>. A fumaça perfumada que sobe ao céu simboliza nossas orações e nosso louvor chegando até Deus.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PARTES DO TURÍBULO E NAVETA -->
+    <section class="slide" data-title="3. Partes do Turíbulo e Naveta">
+      <div>
+        <div class="eyebrow">Diagrama Interativo</div>
+        <h2 class="slide-title">Partes do Turíbulo e da Naveta</h2>
+        <p class="slide-lead">Toque nas partes do desenho ou nos botões abaixo para ver para que serve cada uma.</p>
+
+        <div class="diagram-layout">
+          <div class="svg-box">
+            <svg viewBox="0 0 420 250" style="width:100%;max-width:420px;height:auto;" aria-label="Diagrama interativo do turíbulo e da naveta">
+              <!-- Anel -->
+              <g class="part-hotspot" onclick="selectPart('anel')">
+                <circle cx="135" cy="24" r="11" fill="#E8C97E" stroke="#8B1E24" stroke-width="3"/>
+                <circle cx="108" cy="22" r="10" fill="#8B1E24"/>
+                <text x="108" y="26" text-anchor="middle" fill="#FAF6EE" font-size="11" font-weight="bold">1</text>
+              </g>
+              <!-- Correntes 3+1 -->
+              <g class="part-hotspot" onclick="selectPart('correntes')">
+                <line x1="135" y1="35" x2="92" y2="124" stroke="#94720F" stroke-width="4" stroke-dasharray="6 3"/>
+                <line x1="135" y1="35" x2="178" y2="124" stroke="#94720F" stroke-width="4" stroke-dasharray="6 3"/>
+                <line x1="135" y1="35" x2="135" y2="100" stroke="#8B1E24" stroke-width="4" stroke-dasharray="5 3"/>
+                <rect x="85" y="38" width="100" height="72" fill="transparent"/>
+                <circle cx="168" cy="64" r="10" fill="#8B1E24"/>
+                <text x="168" y="68" text-anchor="middle" fill="#FAF6EE" font-size="11" font-weight="bold">2</text>
+              </g>
+              <!-- Tampa -->
+              <g class="part-hotspot" onclick="selectPart('tampa')">
+                <path d="M90 126 L180 126 C175 100 155 88 135 88 C115 88 95 100 90 126 Z" fill="#C9A227" stroke="#631217" stroke-width="2.5"/>
+                <circle cx="120" cy="112" r="3" fill="#FAF6EE"/>
+                <circle cx="135" cy="108" r="3" fill="#FAF6EE"/>
+                <circle cx="150" cy="112" r="3" fill="#FAF6EE"/>
+                <circle cx="192" cy="112" r="10" fill="#8B1E24"/>
+                <text x="192" y="116" text-anchor="middle" fill="#FAF6EE" font-size="11" font-weight="bold">3</text>
+              </g>
+              <!-- Base / Braseiro -->
+              <g class="part-hotspot" onclick="selectPart('base')">
+                <path d="M86 138 L184 138 C182 180 164 200 135 200 C106 200 88 180 86 138 Z" fill="#94720F" stroke="#631217" stroke-width="2.5"/>
+                <path d="M108 200 L162 200 L168 216 L102 216 Z" fill="#C9A227" stroke="#631217" stroke-width="2"/>
+                <ellipse cx="135" cy="138" rx="38" ry="6" fill="#B8333A" opacity="0.9"/>
+                <circle cx="195" cy="172" r="10" fill="#8B1E24"/>
+                <text x="195" y="176" text-anchor="middle" fill="#FAF6EE" font-size="11" font-weight="bold">4</text>
+              </g>
+              <!-- Naveta -->
+              <g class="part-hotspot" onclick="selectPart('naveta')">
+                <path d="M250 160 C258 192 342 192 350 160 Z" fill="#C9A227" stroke="#631217" stroke-width="2.5"/>
+                <path d="M248 158 C270 144 330 144 352 158 Z" fill="#E8C97E" stroke="#631217" stroke-width="2"/>
+                <rect x="286" y="186" width="28" height="22" rx="4" fill="#94720F" stroke="#631217" stroke-width="2"/>
+                <rect x="272" y="206" width="56" height="9" rx="4" fill="#C9A227" stroke="#631217" stroke-width="2"/>
+                <circle cx="364" cy="172" r="10" fill="#8B1E24"/>
+                <text x="364" y="176" text-anchor="middle" fill="#FAF6EE" font-size="11" font-weight="bold">5</text>
+              </g>
+              <!-- Colherinha -->
+              <g class="part-hotspot" onclick="selectPart('colher')">
+                <line x1="278" y1="142" x2="332" y2="112" stroke="#631217" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="273" cy="144" rx="10" ry="6" fill="#E8C97E" stroke="#631217" stroke-width="2"/>
+                <circle cx="348" cy="108" r="10" fill="#8B1E24"/>
+                <text x="348" y="112" text-anchor="middle" fill="#FAF6EE" font-size="11" font-weight="bold">6</text>
+              </g>
+              <text x="135" y="240" text-anchor="middle" fill="#8B1E24" font-size="13" font-weight="bold">Turíbulo</text>
+              <text x="300" y="240" text-anchor="middle" fill="#8B1E24" font-size="13" font-weight="bold">Naveta e Colherinha</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="part-pills">
+              <button class="part-pill active" id="pill-anel" onclick="selectPart('anel')">1. Anel</button>
+              <button class="part-pill" id="pill-correntes" onclick="selectPart('correntes')">2. Correntes (3+1)</button>
+              <button class="part-pill" id="pill-tampa" onclick="selectPart('tampa')">3. Tampa</button>
+              <button class="part-pill" id="pill-base" onclick="selectPart('base')">4. Base / Braseiro</button>
+              <button class="part-pill" id="pill-naveta" onclick="selectPart('naveta')">5. Naveta</button>
+              <button class="part-pill" id="pill-colher" onclick="selectPart('colher')">6. Colherinha</button>
+            </div>
+            <div class="card" style="border-left:5px solid var(--crimson);">
+              <h3 id="part-title">Anel Superior</h3>
+              <p id="part-desc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ANIMAÇÃO DA BALANÇA -->
+    <section class="slide" data-title="4. Demonstração da Balança">
+      <div>
+        <div class="eyebrow">Prática Visual</div>
+        <h2 class="slide-title">Demonstração da Balança</h2>
+        <p class="slide-lead">Alterne os modos abaixo para mostrar aos coroinhas a diferença entre o turíbulo parado, incensando e em procissão.</p>
+
+        <div class="swing-stage">
+          <svg viewBox="0 0 300 220" style="width:100%;max-width:340px;height:auto;" aria-label="Animação do turíbulo balançando">
+            <g id="smoke-layer" class="smoke-slow">
+              <circle class="smoke-puff s1" cx="150" cy="115" r="10" fill="#B8B0A6"/>
+              <circle class="smoke-puff s2" cx="144" cy="110" r="12" fill="#CBC4BC"/>
+              <circle class="smoke-puff s3" cx="156" cy="112" r="9" fill="#DDD7CF"/>
+            </g>
+            <g id="swing-group" class="swing-slow">
+              <circle cx="150" cy="26" r="7" fill="#E8C97E" stroke="#8B1E24" stroke-width="2.5"/>
+              <line x1="150" y1="33" x2="122" y2="122" stroke="#94720F" stroke-width="3" stroke-dasharray="5 3"/>
+              <line x1="150" y1="33" x2="178" y2="122" stroke="#94720F" stroke-width="3" stroke-dasharray="5 3"/>
+              <line x1="150" y1="33" x2="150" y2="102" stroke="#8B1E24" stroke-width="3" stroke-dasharray="4 3"/>
+              <path d="M120 124 L180 124 C176 105 162 96 150 96 C138 96 124 105 120 124 Z" fill="#C9A227" stroke="#631217" stroke-width="2"/>
+              <path d="M118 131 L182 131 C180 160 168 176 150 176 C132 176 120 160 118 131 Z" fill="#94720F" stroke="#631217" stroke-width="2"/>
+              <rect x="134" y="176" width="32" height="9" rx="3" fill="#C9A227" stroke="#631217" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="slide-footer-row" style="justify-content:center;">
+          <button id="btn-swing-stop" class="btn btn-outline" onclick="setSwing('stop')">Parado</button>
+          <button id="btn-swing-slow" class="btn btn-outline active-mode" onclick="setSwing('slow')">Balanço Lento (Incensação)</button>
+          <button id="btn-swing-fast" class="btn btn-outline" onclick="setSwing('fast')">Balanço de Procissão</button>
+        </div>
+        <div id="swing-caption" class="banner-note" style="text-align:center;">
+          <strong>Balanço Lento (Incensação):</strong> ritmo suave e calmo para manter a fumaça constante durante a incensação.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MOMENTOS NA SANTA MISSA (PERGUNTA -> REVELAR) -->
+    <section class="slide" data-title="5. Momentos na Santa Missa">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div class="eyebrow" style="margin:0;">Pergunte aos Coroinhas • IGMR n. 276</div>
+          <span id="moment-badge" class="counter-pill" style="background:var(--crimson);color:var(--gold-light);border:none;">0 / 5 revelados</span>
+        </div>
+        <h2 class="slide-title">Em quais horas o turíbulo entra?</h2>
+        <p class="slide-lead">Faça a pergunta para os coroinhas primeiro! Depois toque no card ou em <strong>Revelar próximo</strong>.</p>
+
+        <div class="moment-grid">
+          <div id="mc-0" class="moment-card" onclick="revealMoment(0)">
+            <div class="moment-head">
+              <span class="moment-num">1</span>
+              <span class="moment-tag">Oculta</span>
+            </div>
+            <p class="moment-q">“Qual é a primeira hora que o turíbulo é usado?”</p>
+            <div class="moment-a">
+              <h4>Procissão de Entrada</h4>
+              <p>O turiferário e o naveteiro caminham à frente da cruz processional.</p>
+            </div>
+          </div>
+
+          <div id="mc-1" class="moment-card" onclick="revealMoment(1)">
+            <div class="moment-head">
+              <span class="moment-num">2</span>
+              <span class="moment-tag">Oculta</span>
+            </div>
+            <p class="moment-q">“Segundo momento?”</p>
+            <div class="moment-a">
+              <h4>Início da Missa (Altar e Cruz)</h4>
+              <p>Logo ao chegar ao presbitério, o sacerdote incensa a cruz e o altar.</p>
+            </div>
+          </div>
+
+          <div id="mc-2" class="moment-card" onclick="revealMoment(2)">
+            <div class="moment-head">
+              <span class="moment-num">3</span>
+              <span class="moment-tag">Oculta</span>
+            </div>
+            <p class="moment-q">“Terceiro momento?”</p>
+            <div class="moment-a">
+              <h4>Procissão e Proclamação do Evangelho</h4>
+              <p>Na entrada do Evangeliário e antes de proclamar a Palavra de Jesus.</p>
+            </div>
+          </div>
+
+          <div id="mc-3" class="moment-card" onclick="revealMoment(3)">
+            <div class="moment-head">
+              <span class="moment-num">4</span>
+              <span class="moment-tag">Oculta</span>
+            </div>
+            <p class="moment-q">“Quarto momento?”</p>
+            <div class="moment-a">
+              <h4>Apresentação das Oferendas</h4>
+              <p>Incensam-se as oferendas, a cruz, o altar, o padre e o povo.</p>
+            </div>
+          </div>
+
+          <div id="mc-4" class="moment-card moment-span-2" onclick="revealMoment(4)">
+            <div class="moment-head">
+              <span class="moment-num">5</span>
+              <span class="moment-tag">Oculta</span>
+            </div>
+            <p class="moment-q">“Quinto momento?”</p>
+            <div class="moment-a">
+              <h4>Elevação da Hóstia e do Cálice (Consagração)</h4>
+              <p>
+                De joelhos / agachado, fazemos <strong>3 × 3 balançadas</strong> em adoração a Jesus Eucarístico.
+                <br/><strong style="color:var(--gold-light);">Regra importante:</strong> este é o <strong>ÚNICO momento</strong> em que os coroinhas e acólitos podem colocar incenso no turíbulo (nos demais momentos, somente o sacerdote/diácono coloca e benze o incenso).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer-row">
+        <button class="btn btn-outline" onclick="resetMoments()">Ocultar tudo</button>
+        <button class="btn btn-crimson" onclick="revealNextMoment()">Revelar próximo →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SAÍDA E DIAS ESPECIAIS -->
+    <section class="slide" data-title="6. Saída e Dias Especiais">
+      <div>
+        <div class="eyebrow">Logo após a Consagração • Cerimonial dos Bispos n. 86 e 88</div>
+        <h2 class="slide-title">Saída e Dias Especiais</h2>
+        <div class="banner-note" style="margin-top:0;margin-bottom:18px;">
+          <strong>E na saída da Missa?</strong> Normalmente <strong>não há incenso na saída</strong> (Cerimonial dos Bispos, n. 86), <strong>exceto</strong> quando há uma procissão solene logo após a Missa (n. 88).
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Quinta-Feira Santa</h3>
+            <p>
+              Na Missa da Ceia do Senhor, ao final, há a <strong>transladação do Santíssimo</strong> até o altar da reposição. O turiferário vai à frente e incensa de joelhos.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Corpus Christi e Vigília Pascal</h3>
+            <p>
+              Em <strong>Corpus Christi</strong> (procissão com o Santíssimo) e na <strong>Vigília Pascal</strong> (Círio Pascal, Evangelho e altar), o turíbulo é usado de modo solene.
+            </p>
+          </div>
+          <div class="card" style="background:var(--charcoal);color:var(--cream);border-color:var(--gold);">
+            <h3 style="color:var(--gold-light);">Sexta-Feira Santa</h3>
+            <p style="color:rgba(250,246,238,0.9);">
+              É o <strong>único dia do ano proibido</strong>: não se usa incenso na celebração da Paixão do Senhor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: QUANTIDADE DE BALANÇADAS -->
+    <section class="slide" data-title="7. Quantidade de Balançadas">
+      <div>
+        <div class="eyebrow">Regras Práticas</div>
+        <h2 class="slide-title">Quantidade de Balançadas</h2>
+        <p class="slide-lead">Para ficar fácil de lembrar e praticar, foque nestas duas regras principais:</p>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="rule-card">
+            <div class="rule-badge">
+              <strong>3×3</strong>
+              <span>joelhos</span>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:21px;color:var(--crimson);margin-bottom:6px;">
+                Agachado / Ajoelhado na Consagração
+              </h3>
+              <p style="font-size:15px;line-height:1.5;">
+                <strong>3 séries de 3 batidas (3 × 3)</strong> na elevação da Hóstia e do Cálice. Momento de maior adoração a Jesus presente no altar.
+              </p>
+            </div>
+          </div>
+
+          <div class="rule-card gold-accent">
+            <div class="rule-badge">
+              <strong>3×2</strong>
+              <span>lados</span>
+            </div>
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:21px;color:var(--charcoal);margin-bottom:6px;">
+                Bênção do Povo e do Padre
+              </h3>
+              <p style="font-size:15px;line-height:1.5;">
+                <strong>2 balançadas repetidas 3 vezes (3 × 2)</strong>: uma para o <strong>centro</strong>, uma para a <strong>esquerda</strong> e uma para a <strong>direita</strong> (para os lados).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-note">
+        <strong>Resumo rápido:</strong> Consagração (ajoelhado) = <strong>3 × 3</strong> &nbsp;|&nbsp; Povo e Padre (lados) = <strong>3 × 2</strong>.
+      </div>
+    </section>
+
+    <!-- SLIDE 8: REVERÊNCIAS E POSTURA -->
+    <section class="slide" data-title="8. Reverências e Postura">
+      <div>
+        <div class="eyebrow">IGMR n. 277</div>
+        <h2 class="slide-title">Reverências e Postura</h2>
+        <p class="slide-lead">A postura correta mostra nosso respeito a Deus e à assembleia.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Inclinação Profunda</h3>
+            <p>
+              Sempre fazemos inclinação profunda <strong>antes e depois</strong> de incensar a pessoa ou o objeto sagrado.
+            </p>
+            <div class="banner-note" style="margin-top:12px;">
+              <strong>Exceção:</strong> não se faz inclinação ao altar nem às oferendas (pão e vinho).
+            </div>
+          </div>
+          <div class="card">
+            <h3>Diante do Santíssimo</h3>
+            <p>
+              O <strong>Santíssimo Sacramento</strong> é sempre incensado <strong>de joelhos</strong>, em sinal de adoração.
+            </p>
+            <div class="banner-note" style="margin-top:12px;">
+              Durante a Oitava da Páscoa, incensa-se de pé, conforme a tradição litúrgica.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CHECKLIST DE SEGURANÇA -->
+    <section class="slide" data-title="9. Checklist de Segurança">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div class="eyebrow" style="margin:0;">Preparo e Cuidado</div>
+          <span id="check-status" class="counter-pill" style="background:var(--parchment);color:var(--charcoal);border-color:var(--gold);">0 / 5 concluídos</span>
+        </div>
+        <h2 class="slide-title">Checklist de Segurança e Preparo</h2>
+        <div class="check-bar"><div id="check-bar-fill" class="check-bar-fill"></div></div>
+
+        <label class="check-item" onclick="toggleCheckStyle(this)">
+          <input type="checkbox" class="safety-cb" />
+          <div>
+            <strong>1. Preparar o carvão com antecedência</strong>
+            <div style="font-size:13px;color:#544A44;">Acenda a brasa antes da Missa até ficar firme, sem soprar em cima de faíscas.</div>
+          </div>
+        </label>
+
+        <label class="check-item" onclick="toggleCheckStyle(this)">
+          <input type="checkbox" class="safety-cb" />
+          <div>
+            <strong>2. Segurar com segurança pelas correntes</strong>
+            <div style="font-size:13px;color:#544A44;">Nunca toque na base ou na tampa quente do turíbulo.</div>
+          </div>
+        </label>
+
+        <label class="check-item" onclick="toggleCheckStyle(this)">
+          <input type="checkbox" class="safety-cb" />
+          <div>
+            <strong>3. Cuidado com roupas e cabelos</strong>
+            <div style="font-size:13px;color:#544A44;">Mantenha distância segura das vestes, dos bancos e dos outros coroinhas.</div>
+          </div>
+        </label>
+
+        <label class="check-item" onclick="toggleCheckStyle(this)">
+          <input type="checkbox" class="safety-cb" />
+          <div>
+            <strong>4. Verificar a tampa antes de balançar</strong>
+            <div style="font-size:13px;color:#544A44;">Confira se a tampa está bem fechada para não derramar cinzas ou brasas.</div>
+          </div>
+        </label>
+
+        <label class="check-item" style="border-left:5px solid var(--crimson);background:rgba(139,30,36,0.04);" onclick="toggleCheckStyle(this)">
+          <input type="checkbox" class="safety-cb" />
+          <div>
+            <strong style="color:var(--crimson);">5. Quem coloca o incenso? (Regra de Ouro)</strong>
+            <div style="font-size:13px;color:#544A44;">O <strong>único momento</strong> em que coroinhas e acólitos colocam incenso no turíbulo é <strong>agachados/ajoelhados para a Consagração</strong>. Nos demais momentos, somente o sacerdote/diácono coloca e benze.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="slide-footer-row" style="justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="resetChecklist()">Limpar checklist</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: QUIZ INTERATIVO -->
+    <section class="slide" data-title="10. Quiz de Fixação">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div class="eyebrow" style="margin:0;">Desafio dos Coroinhas</div>
+          <span id="quiz-progress" class="counter-pill" style="background:var(--crimson);color:var(--gold-light);border:none;">Pergunta 1 de 4</span>
+        </div>
+        <h2 class="slide-title">Quiz de Fixação</h2>
+
+        <div id="quiz-box" class="card">
+          <h3 id="quiz-q" style="font-family:var(--font-sans);font-size:19px;margin-bottom:14px;"></h3>
+          <div id="quiz-opts"></div>
+          <div id="quiz-fb" class="quiz-feedback"></div>
+          <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+            <button id="quiz-next" class="btn btn-crimson" style="display:none;" onclick="nextQuiz()">Próxima →</button>
+          </div>
+        </div>
+
+        <div id="quiz-done" class="card" style="display:none;text-align:center;border:2px solid var(--gold);padding:30px;">
+          <h3 style="font-size:28px;color:var(--crimson);margin-bottom:10px;">Parabéns!</h3>
+          <p id="quiz-score" style="font-size:17px;margin-bottom:16px;"></p>
+          <div class="banner-note" style="text-align:left;margin-bottom:18px;">
+            <strong>Lembrete final:</strong> o <strong>único momento</strong> em que coroinhas e acólitos colocam incenso no turíbulo é <strong>agachados/ajoelhados para a Consagração</strong>. Nos outros momentos, apenas o sacerdote ou diácono coloca e benze.
+          </div>
+          <button class="btn btn-crimson" onclick="restartQuiz()">Refazer o Quiz</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="bottombar">
+    <div class="bottombar-inner">
+      <button id="prev-btn" class="btn btn-ghost" onclick="changeSlide(-1)">← Anterior</button>
+      <div id="dots" class="dots" aria-label="Indicadores de slides"></div>
+      <button id="next-btn" class="btn btn-gold" onclick="changeSlide(1)">Próximo →</button>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // NAVEGAÇÃO DOS SLIDES (TOQUE, SETAS, BOTÕES)
+    // ==========================================
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var currentSlide = 0;
+
+    function initNav() {
+      var dotsEl = document.getElementById('dots');
+      var menuList = document.getElementById('menu-list');
+      dotsEl.innerHTML = '';
+      menuList.innerHTML = '';
+
+      slides.forEach(function (s, i) {
+        var dot = document.createElement('button');
+        dot.className = 'dot';
+        dot.setAttribute('aria-label', 'Ir para slide ' + (i + 1));
+        dot.onclick = function () { goToSlide(i); };
+        dotsEl.appendChild(dot);
+
+        var item = document.createElement('button');
+        item.className = 'menu-item';
+        item.textContent = s.getAttribute('data-title') || ('Slide ' + (i + 1));
+        item.onclick = function () {
+          goToSlide(i);
+          closeMenu();
+        };
+        menuList.appendChild(item);
+      });
+
+      updateSlideUI();
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slides.length) index = slides.length - 1;
+      currentSlide = index;
+      updateSlideUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    function updateSlideUI() {
+      slides.forEach(function (s, i) {
+        if (i === currentSlide) s.classList.add('active');
+        else s.classList.remove('active');
+      });
+
+      document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + slides.length;
+      document.getElementById('progress-fill').style.width = (((currentSlide + 1) / slides.length) * 100) + '%';
+      document.getElementById('prev-btn').disabled = currentSlide === 0;
+      document.getElementById('next-btn').disabled = currentSlide === slides.length - 1;
+
+      var dots = document.querySelectorAll('.dot');
+      dots.forEach(function (d, i) {
+        d.className = i === currentSlide ? 'dot active' : 'dot';
+      });
+
+      var menuItems = document.querySelectorAll('.menu-item');
+      menuItems.forEach(function (m, i) {
+        m.className = i === currentSlide ? 'menu-item current' : 'menu-item';
+      });
+    }
+
+    // Menu modal
+    var menuModal = document.getElementById('menu-modal');
+    function closeMenu() { menuModal.classList.remove('open'); }
+    document.getElementById('open-menu-btn').onclick = function () { menuModal.classList.add('open'); };
+    document.getElementById('close-menu-btn').onclick = closeMenu;
+    menuModal.onclick = function (e) { if (e.target === menuModal) closeMenu(); };
+
+    // Teclado
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      else if (e.key === 'ArrowLeft') changeSlide(-1);
+      else if (e.key === 'Escape') closeMenu();
+    });
+
+    // Swipe no iPad / celular
+    var touchStartX = 0;
+    var stageEl = document.getElementById('stage');
+    stageEl.addEventListener('touchstart', function (e) {
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function (e) {
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        var diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) changeSlide(1);
+          else changeSlide(-1);
+        }
+      }
+    }, { passive: true });
+
+    // ==========================================
+    // SLIDE 3: PARTES DO TURÍBULO E NAVETA
+    // ==========================================
+    var partsInfo = {
+      anel: {
+        title: '1. Anel Superior',
+        desc: 'Serve para segurar o turíbulo com firmeza pela mão esquerda durante a procissão e para apoiar na hora de abrir a tampa.'
+      },
+      correntes: {
+        title: '2. Correntes (3 + 1)',
+        desc: 'São três correntes que sustentam a base e uma corrente central que levanta a tampa para colocar o incenso sobre a brasa.'
+      },
+      tampa: {
+        title: '3. Tampa',
+        desc: 'Cobre a base com aberturas para a fumaça perfumada sair livremente e evita que brasas ou cinzas saltem para fora.'
+      },
+      base: {
+        title: '4. Base / Braseiro',
+        desc: 'Parte inferior onde fica o carvão aceso (brasa). Fica muito quente — por isso nunca devemos encostar a mão nela.'
+      },
+      naveta: {
+        title: '5. Naveta',
+        desc: 'Vaso em formato de barquinho que guarda os grãos de incenso. É conduzida pelo naveteiro ao lado do turiferário.'
+      },
+      colher: {
+        title: '6. Colherinha',
+        desc: 'Fica dentro da naveta e é usada pelo sacerdote para colocar os grãos de incenso sobre a brasa acesa.'
+      }
+    };
+
+    function selectPart(key) {
+      var info = partsInfo[key];
+      if (!info) return;
+      document.getElementById('part-title').textContent = info.title;
+      document.getElementById('part-desc').textContent = info.desc;
+
+      var pills = document.querySelectorAll('.part-pill');
+      pills.forEach(function (p) { p.classList.remove('active'); });
+      var activePill = document.getElementById('pill-' + key);
+      if (activePill) activePill.classList.add('active');
+    }
+
+    // ==========================================
+    // SLIDE 4: ANIMAÇÃO DA BALANÇA
+    // ==========================================
+    function setSwing(mode) {
+      var group = document.getElementById('swing-group');
+      var smoke = document.getElementById('smoke-layer');
+      var caption = document.getElementById('swing-caption');
+
+      document.getElementById('btn-swing-stop').classList.remove('active-mode');
+      document.getElementById('btn-swing-slow').classList.remove('active-mode');
+      document.getElementById('btn-swing-fast').classList.remove('active-mode');
+
+      if (mode === 'stop') {
+        group.setAttribute('class', 'swing-stopped');
+        smoke.setAttribute('class', '');
+        document.getElementById('btn-swing-stop').classList.add('active-mode');
+        caption.innerHTML = '<strong>Parado:</strong> posição firme quando o turíbulo está em repouso ou sendo apresentado ao sacerdote.';
+      } else if (mode === 'slow') {
+        group.setAttribute('class', 'swing-slow');
+        smoke.setAttribute('class', 'smoke-slow');
+        document.getElementById('btn-swing-slow').classList.add('active-mode');
+        caption.innerHTML = '<strong>Balanço Lento (Incensação):</strong> ritmo suave e calmo para manter a fumaça constante durante a incensação.';
+      } else {
+        group.setAttribute('class', 'swing-fast');
+        smoke.setAttribute('class', 'smoke-fast');
+        document.getElementById('btn-swing-fast').classList.add('active-mode');
+        caption.innerHTML = '<strong>Balanço de Procissão:</strong> movimento amplo e contínuo enquanto o turiferário caminha à frente da cruz.';
+      }
+    }
+
+    // ==========================================
+    // SLIDE 5: MOMENTOS (PERGUNTA -> REVELAR)
+    // ==========================================
+    var revealed = [false, false, false, false, false];
+
+    function updateMomentBadge() {
+      var count = revealed.filter(Boolean).length;
+      document.getElementById('moment-badge').textContent = count + ' / 5 revelados';
+    }
+
+    function revealMoment(idx) {
+      var card = document.getElementById('mc-' + idx);
+      if (!card) return;
+      revealed[idx] = true;
+      card.classList.add(idx === 4 ? 'revealed-highlight' : 'revealed');
+      card.querySelector('.moment-tag').textContent = 'Revelada';
+      updateMomentBadge();
+    }
+
+    function revealNextMoment() {
+      var next = revealed.indexOf(false);
+      if (next !== -1) revealMoment(next);
+    }
+
+    function resetMoments() {
+      revealed = [false, false, false, false, false];
+      for (var i = 0; i < 5; i++) {
+        var card = document.getElementById('mc-' + i);
+        card.classList.remove('revealed', 'revealed-highlight');
+        card.querySelector('.moment-tag').textContent = 'Oculta';
+      }
+      updateMomentBadge();
+    }
+
+    // ==========================================
+    // SLIDE 9: CHECKLIST
+    // ==========================================
+    var cbs = Array.prototype.slice.call(document.querySelectorAll('.safety-cb'));
+
+    function toggleCheckStyle(label) {
+      var input = label.querySelector('input');
+      setTimeout(function () {
+        if (input.checked) label.classList.add('done');
+        else label.classList.remove('done');
+        updateChecklistProgress();
+      }, 0);
+    }
+
+    function updateChecklistProgress() {
+      var done = cbs.filter(function (c) { return c.checked; }).length;
+      document.getElementById('check-status').textContent = done + ' / ' + cbs.length + ' concluídos';
+      document.getElementById('check-bar-fill').style.width = ((done / cbs.length) * 100) + '%';
+    }
+
+    function resetChecklist() {
+      cbs.forEach(function (c) {
+        c.checked = false;
+        c.parentElement.classList.remove('done');
+      });
+      updateChecklistProgress();
+    }
+
+    // ==========================================
+    // SLIDE 10: QUIZ
+    // ==========================================
+    var quizData = [
+      {
+        q: '1. Na hora da elevação da Hóstia e do Cálice (Consagração), quantas batidas damos?',
+        opts: ['3 × 3 (três séries de três, ajoelhado)', '1 batida só, de pé', '5 × 2'],
+        ans: 0,
+        fb: 'Exato! Agachado / ajoelhado na Consagração, damos 3 × 3 — e esse é o ÚNICO momento em que coroinhas e acólitos podem colocar incenso no turíbulo.'
+      },
+      {
+        q: '2. Na bênção do povo e do padre, como são as balançadas?',
+        opts: ['1 balançada parada', '3 × 2 (duas balançadas, três vezes: centro, esquerda e direita)', 'Sem balançar'],
+        ans: 1,
+        fb: 'Muito bem! São 2 balançadas repetidas 3 vezes para os lados.'
+      },
+      {
+        q: '3. Qual é o simbolismo da fumaça do incenso (Salmo 141)?',
+        opts: ['As nossas orações subindo a Deus', 'Apenas enfeitar o altar', 'Substituir as velas'],
+        ans: 0,
+        fb: 'Correto! "Suba a minha oração como incenso diante de Vossa face."'
+      },
+      {
+        q: '4. Qual é o único dia do ano em que NÃO se usa incenso?',
+        opts: ['Quinta-Feira Santa', 'Sexta-Feira Santa', 'Vigília Pascal'],
+        ans: 1,
+        fb: 'Isso mesmo! A Sexta-Feira Santa é o único dia sem incenso.'
+      }
+    ];
+
+    var qIdx = 0;
+    var qScore = 0;
+    var qLocked = false;
+
+    function renderQuiz() {
+      var item = quizData[qIdx];
+      qLocked = false;
+      document.getElementById('quiz-progress').textContent = 'Pergunta ' + (qIdx + 1) + ' de ' + quizData.length;
+      document.getElementById('quiz-q').textContent = item.q;
+      document.getElementById('quiz-fb').className = 'quiz-feedback';
+      document.getElementById('quiz-fb').textContent = '';
+      document.getElementById('quiz-next').style.display = 'none';
+
+      var optsEl = document.getElementById('quiz-opts');
+      optsEl.innerHTML = '';
+      item.opts.forEach(function (text, i) {
+        var b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = text;
+        b.onclick = function () { answerQuiz(i, b); };
+        optsEl.appendChild(b);
+      });
+    }
+
+    function answerQuiz(choice, btn) {
+      if (qLocked) return;
+      qLocked = true;
+      var item = quizData[qIdx];
+      var all = document.querySelectorAll('.quiz-opt');
+      all.forEach(function (b, i) {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+      });
+
+      var fb = document.getElementById('quiz-fb');
+      if (choice === item.ans) {
+        qScore++;
+        fb.className = 'quiz-feedback show ok';
+        fb.textContent = 'Correto! ' + item.fb;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'quiz-feedback show err';
+        fb.textContent = 'Quase! ' + item.fb;
+      }
+
+      var nextBtn = document.getElementById('quiz-next');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = qIdx === quizData.length - 1 ? 'Ver Placar Final' : 'Próxima →';
+    }
+
+    function nextQuiz() {
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        renderQuiz();
+      } else {
+        document.getElementById('quiz-box').style.display = 'none';
+        document.getElementById('quiz-done').style.display = 'block';
+        document.getElementById('quiz-score').innerHTML =
+          'Você acertou <strong>' + qScore + ' de ' + quizData.length + '</strong> perguntas!';
+      }
+    }
+
+    function restartQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      document.getElementById('quiz-done').style.display = 'none';
+      document.getElementById('quiz-box').style.display = 'block';
+      renderQuiz();
+    }
+
+    // Inicialização imediata e segura
+    initNav();
+    selectPart('anel');
+    renderQuiz();
+  </script>
+</body>
+</html>
